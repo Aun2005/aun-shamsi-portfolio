@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { @apply bg-ink text-ivory font-sans antialiased; overflow-x: clip; }
+  ::selection { background: #A8C3B0; color: #172B3A; }
+  :focus-visible { outline: 2px solid #4C8C89; outline-offset: 3px; border-radius: 8px; }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-32; }
+  .eyebrow { @apply text-sm font-semibold text-sage; }
+  .h2 { @apply text-[2rem] leading-[1.08] sm:text-5xl font-bold tracking-[-0.025em] text-ivory; }
+  .lead { @apply mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-ivory/60; }
+  .card { @apply rounded-2xl border border-ivory/10 bg-panel shadow-soft; }
+  .tag { @apply inline-flex items-center rounded-full border border-sage/20 bg-sage/10 px-2.5 py-1 text-xs font-medium text-sage; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-all duration-200; }
+  .btn-primary { @apply btn bg-teal text-white shadow-[0_10px_30px_-12px_rgba(76,140,137,.9)] hover:bg-[#5A9D99] hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn border border-ivory/20 text-ivory hover:border-sage hover:bg-ivory/[0.05] hover:text-sage hover:-translate-y-0.5; }
+}
+
+@keyframes shine { to { background-position: 200% center; } }
+@keyframes drip { 0% { transform: translateY(-100%); } 100% { transform: translateY(260%); } }
+
+/* Cursor spotlight: App sets --mx/--my on the hovered .spot element */
+.spot, .card { position: relative; isolation: isolate; }
+.spot::after, .card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(127,192,187,.12), transparent 45%);
+}
+.spot:hover::after, .card:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
