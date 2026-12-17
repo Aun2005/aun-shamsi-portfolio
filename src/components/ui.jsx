@@ -42,7 +42,7 @@ export function SectionHeader({ eyebrow, title, text, center = false }) {
           className={`eyebrow flex items-center gap-3 ${center ? 'justify-center' : ''}`}
         >
           <motion.span
-            aria-hidden="true" className="block h-px w-8 origin-left bg-sage/70"
+            aria-hidden="true" className="block h-[2px] w-10 origin-left rounded-full bg-gradient-to-r from-teal-light via-sky to-violet"
             initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           />

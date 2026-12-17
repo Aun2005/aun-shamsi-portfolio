@@ -17,12 +17,12 @@ export default function ScrollBand() {
       <div aria-hidden="true" className="select-none">
         <motion.div style={{ x: xA }} className="flex gap-10 whitespace-nowrap text-[13vw] font-bold leading-none tracking-[-0.04em] sm:text-[9vw]">
           {rowA.map((w, i) => (
-            <span key={i} className={i % 2 ? 'text-transparent [-webkit-text-stroke:1.5px_rgba(127,192,187,.45)]' : 'text-ivory/[0.9]'}>{w}<span className="text-teal">.</span></span>
+            <span key={i} className={i % 2 ? 'text-transparent [-webkit-text-stroke:1.5px_rgba(100,181,232,.55)]' : 'text-gradient'}>{w}<span className="text-amber">.</span></span>
           ))}
         </motion.div>
         <motion.div style={{ x: xB }} className="mt-4 flex gap-10 whitespace-nowrap text-[13vw] font-bold leading-none tracking-[-0.04em] sm:text-[9vw]">
           {rowB.map((w, i) => (
-            <span key={i} className={i % 2 ? 'text-sage/80' : 'text-transparent [-webkit-text-stroke:1.5px_rgba(168,195,176,.4)]'}>{w}</span>
+            <span key={i} className={i % 2 ? 'text-coral/85' : 'text-transparent [-webkit-text-stroke:1.5px_rgba(156,140,245,.5)]'}>{w}</span>
           ))}
         </motion.div>
       </div>

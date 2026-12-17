@@ -14,10 +14,10 @@ const fade = (d) => ({
 
 // Verified facts only — each one comes from the content below on the page.
 const highlights = [
-  { value: 'Nexus AI', label: 'Live RAG assistant, deployed end to end' },
-  { value: '5th', label: 'Karachi Region, AI Seekho Antigravity Hackathon 2026' },
-  { value: 'SQA', label: 'Quality Assurance internship at OVAL' },
-  { value: '2025–28', label: 'BS Computer Science, UBIT' },
+  { value: 'Nexus AI', label: 'Live RAG assistant, deployed end to end', color: '#7FC0BB' },
+  { value: '5th', label: 'Karachi Region, AI Seekho Antigravity Hackathon 2026', color: '#F2B84B' },
+  { value: 'SQA', label: 'Quality Assurance internship at OVAL', color: '#9C8CF5' },
+  { value: '2025–28', label: 'BS Computer Science, UBIT', color: '#64B5E8' },
 ]
 
 export default function Hero() {
@@ -26,12 +26,15 @@ export default function Hero() {
       <div className="relative overflow-hidden bg-navy pb-40 pt-28 text-ivory sm:pb-44 sm:pt-36">
         {/* atmosphere: dot grid + soft teal and dusty-blue light */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(rgba(248,249,246,.12)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-[640px] w-[640px] rounded-full bg-teal/30 blur-[120px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-dusty/20 blur-[110px]" />
+        {/* drifting aurora of colour */}
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-[640px] w-[640px] animate-[aurora1_18s_ease-in-out_infinite] rounded-full bg-teal/35 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute right-1/4 top-1/3 h-[420px] w-[420px] animate-[aurora2_22s_ease-in-out_infinite] rounded-full bg-violet/20 blur-[130px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 h-[460px] w-[460px] animate-[aurora3_20s_ease-in-out_infinite] rounded-full bg-sky/20 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-10 left-1/3 h-[260px] w-[260px] animate-[aurora2_16s_ease-in-out_infinite] rounded-full bg-amber/10 blur-[100px]" />
 
         <div className="container-site relative grid items-center gap-12 lg:grid-cols-[1.08fr_1fr] lg:gap-6">
           <div>
-            <motion.p {...fade(0)} className="inline-flex items-center gap-2 rounded-full border border-sage/30 bg-ivory/[0.06] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-sage">
+            <motion.p {...fade(0)} className="inline-flex items-center gap-2 rounded-full border border-sky/30 bg-sky/[0.08] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#A9D6F2]">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-sage" />
@@ -43,7 +46,7 @@ export default function Hero() {
               {[["Hi,", ''], ["I'm", ''], ['Aun', 'name'], ['Shamsi.', 'name']].map(([w, k], idx) => (
                 <span key={w} className="inline-block overflow-hidden pb-2 align-bottom">
                   <motion.span
-                    className={`mr-[0.22em] inline-block ${k ? 'bg-gradient-to-r from-teal-light via-sage to-teal-light bg-[length:200%_auto] bg-clip-text text-transparent [animation:shine_6s_linear_infinite]' : ''}`}
+                    className={`mr-[0.22em] inline-block ${k ? 'text-gradient' : ''}`}
                     initial={{ y: '110%', rotate: 4 }}
                     animate={{ y: 0, rotate: 0 }}
                     transition={{ duration: 0.85, delay: 0.1 + idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
@@ -59,7 +62,7 @@ export default function Hero() {
               <RoleTyper roles={['Aspiring AI Engineer', 'Agentic AI Developer', 'Computer Science Student']} />
             </motion.p>
 
-            <motion.p {...fade(0.58)} className="mt-4 text-xl font-semibold leading-snug text-sage sm:text-2xl">
+            <motion.p {...fade(0.58)} className="mt-4 text-xl font-semibold leading-snug text-[#BFE3D0] sm:text-2xl">
               Building Intelligent Systems. Exploring the Future of Agentic AI.
             </motion.p>
 
@@ -70,7 +73,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div {...fade(0.7)} className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="btn group bg-teal text-white shadow-[0_10px_30px_-10px_rgba(76,140,137,.8)] hover:-translate-y-0.5 hover:bg-[#5A9D99]">
+              <a href="#projects" className="btn-primary group">
                 Explore My Work <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a href="#contact" className="btn border border-ivory/25 text-ivory hover:-translate-y-0.5 hover:border-sage hover:bg-ivory/[0.06]">Let's Connect</a>
@@ -107,7 +110,7 @@ export default function Hero() {
         <motion.ul {...fade(0.9)} className="grid grid-cols-2 overflow-hidden rounded-3xl border border-ivory/10 bg-panel shadow-lift lg:grid-cols-4">
           {highlights.map((h, i) => (
             <motion.li key={h.value} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 + i * 0.1, duration: 0.6 }} whileHover={{ backgroundColor: 'rgba(127,192,187,0.06)' }} className={`p-5 sm:p-7 ${i % 2 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''} border-ivory/10`}>
-              <p className="text-2xl font-bold tracking-tight text-ivory sm:text-3xl">{h.value}</p>
+              <p className="text-2xl font-bold tracking-tight sm:text-3xl" style={{ color: h.color }}>{h.value}</p>
               <p className="mt-1.5 text-sm leading-snug text-ivory/60">{h.label}</p>
             </motion.li>
           ))}

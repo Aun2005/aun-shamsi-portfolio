@@ -15,11 +15,12 @@ export default function Skills() {
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((g, i) => {
             const Icon = Icons[g.icon]
+            const c = ['#64B5E8', '#9C8CF5', '#34C78A', '#F2B84B', '#F0806A'][i % 5]
             return (
               <Reveal key={g.title} delay={(i % 3) * 0.06} className={g.items.length > 8 ? 'md:col-span-2 lg:col-span-2' : ''}>
-                <div className="card h-full p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+                <div className="card h-full p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lift" style={{ borderTopColor: `${c}88` }}>
                   <div className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-teal/15 text-teal-light">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ background: `${c}22`, color: c, boxShadow: `0 0 24px -6px ${c}88` }}>
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <h3 className="font-semibold text-ivory">{g.title}</h3>

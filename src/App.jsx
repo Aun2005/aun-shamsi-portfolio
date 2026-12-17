@@ -4,6 +4,7 @@ import ScrollProgress from './components/ScrollProgress'
 import SideNav from './components/SideNav'
 import BackToTop from './components/BackToTop'
 import ScrollBand from './components/ScrollBand'
+import TechMarquee from './components/TechMarquee'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -43,6 +44,7 @@ export default function App() {
       <BackToTop />
       <main id="main">
         <Hero />
+        <TechMarquee />
         <About />
         <ScrollBand />
         <Projects />

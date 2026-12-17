@@ -12,17 +12,29 @@
 @layer components {
   .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
   .section { @apply py-20 sm:py-32; }
-  .eyebrow { @apply text-sm font-semibold text-sage; }
+  .eyebrow { @apply text-sm font-semibold text-sky; }
   .h2 { @apply text-[2rem] leading-[1.08] sm:text-5xl font-bold tracking-[-0.025em] text-ivory; }
   .lead { @apply mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-ivory/60; }
   .card { @apply rounded-2xl border border-ivory/10 bg-panel shadow-soft; }
-  .tag { @apply inline-flex items-center rounded-full border border-sage/20 bg-sage/10 px-2.5 py-1 text-xs font-medium text-sage; }
+  .tag { @apply inline-flex items-center rounded-full border border-sky/25 bg-sky/10 px-2.5 py-1 text-xs font-medium text-[#A9D6F2]; }
   .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-all duration-200; }
-  .btn-primary { @apply btn bg-teal text-white shadow-[0_10px_30px_-12px_rgba(76,140,137,.9)] hover:bg-[#5A9D99] hover:-translate-y-0.5; }
+  .btn-primary { @apply btn bg-gradient-to-r from-teal to-sky text-white shadow-[0_10px_30px_-12px_rgba(100,181,232,.8)] hover:brightness-110 hover:-translate-y-0.5; }
   .btn-ghost { @apply btn border border-ivory/20 text-ivory hover:border-sage hover:bg-ivory/[0.05] hover:text-sage hover:-translate-y-0.5; }
 }
 
 @keyframes shine { to { background-position: 200% center; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes aurora1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-80px,60px) scale(1.15); } }
+@keyframes aurora2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(90px,-50px) scale(1.2); } }
+@keyframes aurora3 { 0%,100% { transform: translate(0,0) scale(1.1); } 50% { transform: translate(-40px,-70px) scale(.9); } }
+@keyframes spin-angle { to { --angle: 360deg; } }
+
+/* Rotating gradient border for the featured project */
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.glow-border { padding: 1.5px; background: conic-gradient(from var(--angle), transparent 0deg, var(--g1) 70deg, var(--g2) 140deg, transparent 200deg, transparent 360deg), rgba(248,249,246,.08); animation: spin-angle 6s linear infinite; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); }
+
+/* Gradient text used for accents */
+.text-gradient { background-image: linear-gradient(100deg, #7FC0BB, #64B5E8 45%, #9C8CF5 80%, #7FC0BB); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
 @keyframes drip { 0% { transform: translateY(-100%); } 100% { transform: translateY(260%); } }
 
 /* Cursor spotlight: App sets --mx/--my on the hovered .spot element */
